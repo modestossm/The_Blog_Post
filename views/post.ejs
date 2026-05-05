@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title><%= title %></title>
+    <link rel="icon" type="image/svg+xml" href="/svg/favicon.svg"/>
+
+    <link rel="stylesheet" href="/css/output.css">
+</head>
+<body class="bg-slate-900 min-h-screen flex flex-col">
+
+    <%- include("partials/header") %>
+
+    <main class="container mx-auto px-4 text-center flex-1 text-slate-50">
+        <h2 class="p-10 text-3xl font-semibold"><%= post.title %></h1>
+        <p><%- post.conteudo %></p>
+        
+        <div class="mt-10 flex justify-center gap-5 pb-10">
+            <a class="text-blue-400 hover:text-blue-300 underline p-1" href="/posts/<%= post.id %>/edit">Editar</a>
+            
+            <form action="/posts/<%= post.id %>/delete" method="POST">
+                <button type="submit" class="text-red-400 hover:text-red-300 bg-mauve-800 rounded-md p-1 px-3">Excluir</button>
+            </form>
+        </div>
+    </main>
+
+    <%- include("partials/footer") %>
+</body>
+</html>
+
